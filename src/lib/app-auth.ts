@@ -6,8 +6,8 @@ import { accountEnabled } from '@/lib/madar-tenancy'
 
 const sessionName = 'app-session'
 const cookieOptions = () => {
-  const preview = process.env.NODE_ENV !== 'production' && Boolean(process.env.FIGMA_PUBLIC_URL)
-  return {httpOnly:true,secure:process.env.NODE_ENV==='production'||preview,sameSite:preview?'none' as const:'lax' as const,partitioned:preview,path:'/'}
+  const isProd = process.env.NODE_ENV === 'production'
+  return {httpOnly:true,secure:isProd,sameSite:'lax' as const,path:'/'}
 }
 
 export function createAppAuth(collection: 'users') {

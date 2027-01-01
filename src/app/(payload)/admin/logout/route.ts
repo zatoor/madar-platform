@@ -9,7 +9,7 @@ export function GET(request: NextRequest) {
   // rewrites Host to the viewer hostname before invoking the Lambda.
   const host = request.headers.get('host')
   const viewerOrigin = host ? `${request.nextUrl.protocol}//${host}` : undefined
-  const origin = process.env.NEXT_PUBLIC_SITE_URL || process.env.FIGMA_PUBLIC_URL || viewerOrigin
+  const origin = process.env.NEXT_PUBLIC_SITE_URL || viewerOrigin
   const logoutRedirect = new URL('/', origin).toString()
 
   // Logout is a collection endpoint, so its path uses the Admins collection slug.

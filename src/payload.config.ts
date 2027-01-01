@@ -1,7 +1,9 @@
 import path from 'path'
-import { buildFigmaConfig } from '@payloadcms/figma'
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { mcpPlugin } from '@payloadcms/plugin-mcp'
+import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { en as adminLanguage } from '@payloadcms/translations/languages/en'
+import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import { Admins } from './collections/Admins'
 import { Media } from './collections/Media'
@@ -14,7 +16,15 @@ import { Departments, DepartmentAssignments, InstitutionConfigurations, Institut
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
-export default buildFigmaConfig({
+export default buildConfig({
+  secret: process.env.PAYLOAD_SECRET || '',
+  db: postgresAdapter({
+    idType: 'uuid',
+    pool: {
+      connectionString: process.env.DATABASE_URL || '',
+    },
+  }),
+  editor: lexicalEditor(),
   admin: {
     user: Admins.slug,
     constrainWidth: true,
@@ -43,9 +53,4 @@ export default buildFigmaConfig({
     defaultLocale: 'en',
   },
   plugins: [mcpPlugin({access:({req})=>req.user?.collection==='admins'})],
-  figma: {
-    imageTransforms: {
-      collections: { [Media.slug]: { variants: [] } },
-    },
-  },
 })
