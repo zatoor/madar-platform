@@ -1,0 +1,10 @@
+{
+  "description": "An Arabic-first innovation management platform that helps organizations collect, evaluate, and implement employee ideas while tracking business impact, rewards, and ROI.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

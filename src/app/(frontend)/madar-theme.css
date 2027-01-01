@@ -1,0 +1,230 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@theme inline {
+  --background-image-prism: linear-gradient(105deg, #b4abff, #cdadfa);
+  --color-canvas: var(--madar-canvas);
+  --color-panel: var(--madar-panel);
+  --color-line: var(--madar-line);
+  --color-ink: var(--madar-ink);
+  --color-muted: var(--madar-muted);
+  --color-accent: var(--madar-accent);
+  --color-soft: var(--madar-soft);
+  --color-positive: var(--madar-positive);
+  --color-warning: var(--madar-warning);
+  --color-rail: var(--madar-rail);
+  --color-chrome: var(--madar-chrome);
+  --color-inset: var(--madar-inset);
+  --color-elevated: var(--madar-elevated);
+  --color-selection: var(--madar-selection);
+  --color-selection-edge: var(--madar-selection-edge);
+  --color-hover-surface: var(--madar-hover);
+  --color-control-edge: var(--madar-control-edge);
+  --color-info: var(--madar-info);
+  --color-danger: var(--madar-danger);
+  --color-danger-surface: var(--madar-danger-fill);
+  --color-positive-surface: var(--madar-positive-fill);
+  --color-chart-track: var(--madar-chart-track);
+  --color-chart-cost: var(--madar-chart-cost);
+  --color-chart-gain: var(--madar-chart-gain);
+  --color-chart-loss: var(--madar-chart-loss);
+  --color-chart-other: var(--madar-chart-other);
+  --color-chart-done: var(--madar-chart-done);
+  --color-dialog-scrim: var(--madar-scrim);
+  --color-night-mark: var(--madar-mark);
+  --color-night-mark-ink: var(--madar-mark-ink);
+  --color-night-hero: var(--madar-hero);
+}
+
+/* Use the same opt-in for an explicit dark choice and system dark. */
+@custom-variant madar-night {
+  &:where(.madar-enterprise[data-appearance='dark'], .madar-enterprise[data-appearance='dark'] *, .orbit-theme, .orbit-theme *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(.madar-enterprise[data-appearance='system'], .madar-enterprise[data-appearance='system'] *) {
+      @slot;
+    }
+  }
+}
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@layer base {
+  .madar-enterprise, .orbit-theme {
+    color-scheme: light;
+    font-family: 'IBM Plex Sans Arabic', 'Manrope', sans-serif;
+    --madar-canvas: light-dark(#f8f7f4, #101722);
+    --madar-panel: light-dark(#ffffff, #1b2636);
+    --madar-line: light-dark(#e9e6ed, #39495d);
+    --madar-ink: light-dark(#25232b, #eef3fa);
+    --madar-muted: light-dark(#6b6574, #b6c3d4);
+    --madar-accent: light-dark(#6846a5, #baa8fb);
+    --madar-soft: light-dark(#eee7f7, #222f40);
+    --madar-positive: light-dark(#236451, #71d0c5);
+    --madar-warning: light-dark(#8c401f, #e6b566);
+    --madar-cta: light-dark(#6846a5, #a78bfa);
+    --madar-on-cta: light-dark(#fff, #131628);
+    --madar-rail: #0b121d;
+    --madar-chrome: #151f2d;
+    --madar-inset: #131c29;
+    --madar-elevated: #29384a;
+    --madar-hover: #243247;
+    --madar-selection: #303850;
+    --madar-selection-edge: #8594aa;
+    --madar-control-edge: #788ba3;
+    --madar-info: #9bc3ea;
+    --madar-danger: #f1a3a0;
+    --madar-focus: #a8c9ef;
+    --madar-disabled: #9baabe;
+    --madar-scrim: #060d17cc;
+    --madar-hero: #1b2c43;
+    --madar-mark: #252e45;
+    --madar-mark-ink: #baa8fb;
+    --madar-chart-track: #344354;
+    --madar-chart-cost: #6fa8dc;
+    --madar-chart-gain: #55c2b8;
+    --madar-chart-loss: #e39995;
+    --madar-chart-other: #e6b566;
+    --madar-chart-done: #a78bfa;
+    --madar-danger-fill: #3a2831;
+    --madar-positive-fill: #1b3439;
+  }
+  .madar-enterprise[dir='ltr'] { font-family: 'Manrope', 'IBM Plex Sans Arabic', sans-serif; }
+  .madar-enterprise .tabular-nums { font-family: 'Manrope', 'IBM Plex Sans Arabic', sans-serif; }
+  .madar-enterprise[data-appearance='dark'], .orbit-theme { color-scheme: dark; }
+  @media (prefers-color-scheme: dark) {
+    .madar-enterprise[data-appearance='system'] { color-scheme: dark; }
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    --madar-canvas: #f6f7fb;
+    --madar-panel: #ffffff;
+    --madar-line: #e5e6ef;
+    --madar-ink: #191b35;
+    --madar-muted: #626882;
+    --madar-accent: #6341d7;
+    --madar-soft: #f0edff;
+    --madar-positive: #176e58;
+    --madar-warning: #8a4b12;
+    font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
+  }
+
+  html[lang='ar'] {
+    font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+    --madar-canvas: #10101e;
+    --madar-panel: #1b1a30;
+    --madar-line: #383650;
+    --madar-ink: #f2efff;
+    --madar-muted: #b2afcb;
+    --madar-accent: #bcaaff;
+    --madar-soft: #30294f;
+    --madar-positive: #80ddbf;
+    --madar-warning: #f5bb80;
+  }
+
+  button:not(:disabled), select {
+    cursor: pointer;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Shared native states cover feature screens without restyling every form. */
+:where(.madar-enterprise, .orbit-theme) :is(input, textarea, select):not([type='checkbox'], [type='radio'], [type='hidden']) {
+  @variant madar-night {
+    background-color: var(--madar-inset);
+    border-color: var(--madar-control-edge);
+    caret-color: var(--madar-accent);
+  }
+}
+:where(.madar-enterprise, .orbit-theme) :is(input, textarea, select):enabled:is(:hover, :focus) {
+  @variant madar-night { border-color: var(--madar-selection-edge); }
+}
+:where(.madar-enterprise, .orbit-theme) select option {
+  @variant madar-night { background: var(--madar-elevated); color: var(--madar-ink); }
+}
+:where(.madar-enterprise, .orbit-theme) :is(button, input, select, textarea):disabled {
+  @variant madar-night {
+    opacity: 1;
+    background-color: var(--madar-inset);
+    color: var(--madar-disabled);
+    border-color: var(--madar-line);
+    filter: none;
+  }
+}
+:where(.madar-enterprise, .orbit-theme) :is(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  @variant madar-night { outline: 2px solid var(--madar-focus); outline-offset: 2px; }
+}
+:where(.madar-enterprise, .orbit-theme) :is(button[aria-pressed='true'], a[aria-current='page'], [role='tab'][aria-selected='true']):not(:disabled) {
+  @variant madar-night {
+    box-shadow: inset 0 0 0 1px var(--madar-selection-edge);
+    background-color: var(--madar-selection);
+    color: var(--madar-ink);
+  }
+}
+:where(.madar-enterprise, .orbit-theme) dialog {
+  @variant madar-night {
+    background-color: var(--madar-elevated);
+    border-color: var(--madar-control-edge);
+    &::backdrop { background: var(--madar-scrim); }
+  }
+}
+:where(.madar-enterprise, .orbit-theme) [role='alert'] {
+  @variant madar-night { color: var(--madar-danger); background-color: var(--madar-danger-fill); }
+}
+:where(.madar-enterprise, .orbit-theme) details[open] > summary {
+  @variant madar-night { color: var(--madar-info); }
+}
+:where(.madar-enterprise, .orbit-theme) [role='status'].text-positive {
+  @variant madar-night { color: var(--madar-positive); background-color: var(--madar-positive-fill); }
+}
+:where(.madar-enterprise, .orbit-theme) [aria-busy='true'] [role='status'] {
+  @variant madar-night { border-inline-start: 3px solid var(--madar-info); }
+}
+:where(.madar-enterprise, .orbit-theme) table thead {
+  @variant madar-night { background-color: var(--madar-soft); color: var(--madar-ink); }
+}
+:where(.madar-enterprise, .orbit-theme) table tbody tr:nth-child(even) {
+  @variant madar-night { background-color: var(--madar-inset); }
+}
+:where(.madar-enterprise, .orbit-theme) table tbody tr:hover,
+:where(.madar-enterprise, .orbit-theme) table tbody tr:focus-within {
+  @variant madar-night { background-color: var(--madar-hover); }
+}
+
+@keyframes plot {
+  from {stroke-dashoffset: 1;}
+  to {stroke-dashoffset: 0;}
+}
+@keyframes rise {
+  from { transform: scaleY(0); opacity: .1; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+@layer base {
+  :where(button, a, select, input, textarea) { transition: color .16s, background-color .16s, border-color .16s, box-shadow .16s, transform .16s; }
+  :where(button:not(:disabled)):active { transform: translateY(1px); }
+  :where(input,textarea,select):focus-visible {outline-color:var(--madar-accent)}
+}
