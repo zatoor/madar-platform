@@ -25,7 +25,7 @@ export function NotificationCenter({language,timezone,feed,sample,open}:{languag
   const filters=useRef<HTMLDivElement>(null)
   const items=feed.status==='ready'?feed.items:[]
   const visible=items.filter(item=>(category==='all'||item.category===category)&&(!sample||read==='all'||sample.unread.has(item.id)===(read==='unread')))
-  const prefs=[['inApp',t('داخل التطبيق','In-app notifications')],['email',t('البريد الإلكتروني','Email notifications')],...keys.map(k=>[k,t(...categories[k].label)])]
+  const prefs=[['inApp',t('داخل التطبيق','In-app notifications')],['email',t('البريد الإلكتروني','Email notifications')],...keys.map(k=>[k,t(categories[k].label[0],categories[k].label[1])])]
   return <div className="space-y-5">
     <div className={`${tile} flex flex-wrap items-center justify-between gap-3`}>
       <div className="min-w-0">
@@ -44,7 +44,7 @@ export function NotificationCenter({language,timezone,feed,sample,open}:{languag
         :<ul className="grid gap-2 sm:grid-cols-2">{prefs.map(([id,label])=><li key={id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-sm"><span>{label}</span><span className="text-muted">{t('غير متاح','Unavailable')}</span></li>)}</ul>}
     </section>:<>
       <div ref={filters} tabIndex={-1} className={`${tile} flex flex-wrap items-end gap-3`}>
-        <label className="min-w-0 flex-1 basis-40 text-sm font-semibold">{t('الفئة','Category')}<select className={inputClass} value={category} onChange={e=>setCategory(e.target.value as Category|'all')}><option value="all">{t('جميع الفئات','All categories')}</option>{keys.map(key=><option key={key} value={key}>{t(...categories[key].label)}</option>)}</select></label>
+        <label className="min-w-0 flex-1 basis-40 text-sm font-semibold">{t('الفئة','Category')}<select className={inputClass} value={category} onChange={e=>setCategory(e.target.value as Category|'all')}><option value="all">{t('جميع الفئات','All categories')}</option>{keys.map(key=><option key={key} value={key}>{t(categories[key].label[0],categories[key].label[1])}</option>)}</select></label>
         {sample&&<><label className="min-w-0 flex-1 basis-40 text-sm font-semibold">{t('حالة القراءة','Read status')}<select className={inputClass} value={read} onChange={e=>setRead(e.target.value as typeof read)}><option value="all">{t('كل التنبيهات','All notifications')}</option><option value="unread">{t('غير مقروءة','Unread')}</option><option value="read">{t('مقروءة','Read')}</option></select></label>
           <button type="button" className={`${outline} disabled:cursor-not-allowed disabled:text-muted`} disabled={!sample.unread.size} onClick={()=>{sample.markRead([...sample.unread]);filters.current?.focus()}}>{t('تعيين الكل كمقروء','Mark all as read')}</button></>}
       </div>
@@ -56,7 +56,7 @@ export function NotificationCenter({language,timezone,feed,sample,open}:{languag
           return <li key={item.id} className={`flex flex-wrap items-start gap-3 rounded-xl border p-3 sm:p-4 ${unread?'border-accent/55 bg-soft madar-night:bg-chrome':'border-line bg-panel'}`}>
             <span className={`grid size-10 shrink-0 place-items-center rounded-lg bg-canvas ${tone}`}><Icon name={icon} size={18}/></span>
             <div className="min-w-0 flex-1 basis-40">
-              <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-muted">{t(...label)}
+              <p className="flex flex-wrap items-center gap-2 text-sm font-semibold text-muted">{t(label[0],label[1])}
                 {sample&&<span className={`rounded-full px-2 py-0.5 text-xs font-bold ${unread?'bg-panel text-accent':'bg-canvas text-muted'}`}>{unread?t('غير مقروء','Unread'):t('مقروء','Read')}</span>}
               </p>
               <h2 className="mt-1 font-bold wrap-anywhere">{t(...item.label)}</h2>

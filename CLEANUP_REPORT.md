@@ -28,7 +28,7 @@
 
 ## 3. Dependencies Removed or Replaced
 - **Removed:** `html-react-parser` (`^5.2.10`) from `package.json`.
-- **Note on lockfile:** `pnpm-lock.yaml` was not regenerated because `pnpm` is not installed in this environment. Run `pnpm install` locally to sync `pnpm-lock.yaml`.
+- **Lockfile synced:** `pnpm-lock.yaml` regenerated via `pnpm install` (`pnpm v10.34.11`, `+563` packages, exit code `0`).
 
 ## 4. Files Reorganized / Added / Updated
 - **Removed (in `madar-source-clean` only):**
@@ -41,6 +41,8 @@
   - `src/app/(frontend)/layout.tsx` (clean static metadata, identical rendered DOM)
   - `src/app/(frontend)/styles.css` (removed dead Figma wrapper classes; `madar-theme.css` untouched)
   - `src/app/(payload)/admin/logout/route.ts` (`NEXT_PUBLIC_SITE_URL` preferred over `FIGMA_PUBLIC_URL`)
+  - `src/components/MadarCommunications.tsx` (fixed 3 pre-existing TypeScript `TS2556` tuple-spread errors; zero runtime/visual change)
+  - `pnpm-lock.yaml` (updated via `pnpm install`)
 - **Added:**
   - `.env.example` (documented environment variables, zero secrets)
   - `README.md`
@@ -63,11 +65,16 @@
 - **Static DOM equivalence:** Confirmed `src/app/(frontend)/layout.tsx` emits the exact same HTML structure (`<html lang="ar"><body className="min-h-screen bg-white text-zinc-950 antialiased"><div id="root" tabIndex={-1}>{children}</div></body></html>`), metadata title, description, robots directive, and `/favicon.svg` icon as before.
 
 ## 8. Build and Test Results
+- **Dependency install (`pnpm install`):** **Passed** (exit code `0`, `563` packages installed, `pnpm-lock.yaml` updated, `html-react-parser` removed).
+- **TypeScript check (`pnpm exec tsc --noEmit`):**
+  - Initial run caught 3 pre-existing `TS2556` errors in `src/components/MadarCommunications.tsx` (lines 28, 47, 59 — spreading union-of-tuples `label`).
+  - After minimal type-safe fix (`t(label[0], label[1])`), re-run **passed with exit code `0` (`0` errors)**.
+- **Production build (`pnpm exec payload build`):** **Blocked by Figma Make dependency** — exited `1` with:
+  `FigmaEnvironmentError: Environment ID could not be resolved. Set FIGMA_EID or initialize the project.` at `buildFigmaConfig` (`src/payload.config.ts:17`).
 - **Reference integrity check (no dangling imports to removed files):** Passed.
 - **JSON validity check (`package.json`, `tsconfig.json`):** Passed.
 - **`public/madar-orbit.webp` SHA256 check:** Passed (bit-for-bit identical).
-- **Existing tests (`pnpm install`, `tsc --noEmit`, `payload build`, `tests/*.mjs`):** **Not run** because `pnpm` is not installed and `node_modules` is not present in the ZIP. Run locally after `pnpm install`.
-- **Backend security:** Not verified via automated tests in this environment.
+- **Automated backend/security tests:** Not run (require running Payload runtime / DB adapter).
 
 ## 9. Remaining Figma Make Dependencies
 1. `@payloadcms/figma` (`1.0.0-beta.6`) in `package.json`, `src/payload.config.ts`, `figma-image-loader.ts`, and `src/app/(payload)/admin/importMap.js`.
